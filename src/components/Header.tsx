@@ -92,7 +92,7 @@ export default function Header() {
           {/* Desktop Top Row Nav */}
           <nav
             aria-label="Corporate Navigation"
-            className="hidden lg:flex items-center gap-6"
+            className="hidden lg:flex items-center gap-3 xl:gap-5"
           >
             {row1.map((item) => {
               const active = pathname === item.href;
@@ -100,7 +100,7 @@ export default function Header() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm font-medium pb-1 border-b-2 transition-colors ${
+                  className={`text-xs xl:text-sm font-medium pb-1 border-b-2 transition-colors ${
                     active
                       ? "text-[#0B2545] border-[#0B2545] font-semibold"
                       : "text-slate-700 border-transparent hover:text-[#123B60] hover:border-slate-300"
@@ -128,7 +128,7 @@ export default function Header() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
             <nav
               aria-label="Dealership Navigation"
-              className="flex items-center gap-7"
+              className="flex items-center gap-3 xl:gap-6"
             >
               {row2.map((item) => {
                 const active = pathname === item.href;
@@ -142,7 +142,7 @@ export default function Header() {
                     >
                       <Link
                         href={item.href}
-                        className={`flex items-center gap-1 text-sm font-medium transition-colors ${
+                        className={`flex items-center gap-1 text-xs xl:text-sm font-medium transition-colors ${
                           active
                             ? "text-[#0B2545] font-semibold"
                             : "text-slate-700 hover:text-[#123B60]"
@@ -178,7 +178,7 @@ export default function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`text-sm font-medium transition-colors ${
+                    className={`text-xs xl:text-sm font-medium transition-colors ${
                       active
                         ? "text-[#0B2545] font-semibold underline decoration-[#168477] decoration-2 underline-offset-4"
                         : "text-slate-700 hover:text-[#123B60]"

@@ -26,6 +26,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Keep desktop layouts comfortable on standard laptop widths. */
+@media (min-width: 1024px) and (max-width: 1365px) {
+  html {
+    font-size: 15px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  html {
+    font-size: 14px;
+  }
+}
+
 body {
   background: #ffffff;
   color: #0b2545;
