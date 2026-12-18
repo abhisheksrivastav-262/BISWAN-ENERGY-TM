@@ -89,29 +89,6 @@ export default function Header() {
             </div>
           </Link>
 
-          {/* Desktop Top Row Nav */}
-          <nav
-            aria-label="Corporate Navigation"
-            className="hidden lg:flex items-center gap-3 xl:gap-5"
-          >
-            {row1.map((item) => {
-              const active = pathname === item.href;
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`text-xs xl:text-sm font-medium pb-1 border-b-2 transition-colors ${
-                    active
-                      ? "text-[#0B2545] border-[#0B2545] font-semibold"
-                      : "text-slate-700 border-transparent hover:text-[#123B60] hover:border-slate-300"
-                  }`}
-                >
-                  {item.shortTitle}
-                </Link>
-              );
-            })}
-          </nav>
-
           {/* Mobile Menu Button */}
           <button
             type="button"
@@ -123,14 +100,14 @@ export default function Header() {
           </button>
         </div>
 
-        {/* Desktop Secondary Nav Strip (Dealership & Compliance) */}
+        {/* All desktop navigation links on a single line */}
         <div className="hidden lg:block bg-[#F4F7FA] border-t border-slate-200 border-b-2 border-b-[#E5AC35]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-11 flex items-center">
             <nav
-              aria-label="Dealership Navigation"
-              className="flex items-center gap-3 xl:gap-6"
+              aria-label="Main Navigation"
+              className="w-full flex items-center justify-between gap-2 xl:gap-3 whitespace-nowrap"
             >
-              {row2.map((item) => {
+              {NAV_PAGES.map((item) => {
                 const active = pathname === item.href;
                 if (item.href === "/partner-with-us") {
                   return (
@@ -142,7 +119,7 @@ export default function Header() {
                     >
                       <Link
                         href={item.href}
-                        className={`flex items-center gap-1 text-xs xl:text-sm font-medium transition-colors ${
+                        className={`flex items-center gap-1 text-[11px] xl:text-xs font-medium transition-colors ${
                           active
                             ? "text-[#0B2545] font-semibold"
                             : "text-slate-700 hover:text-[#123B60]"
@@ -178,7 +155,7 @@ export default function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`text-xs xl:text-sm font-medium transition-colors ${
+                    className={`text-[11px] xl:text-xs font-medium transition-colors ${
                       active
                         ? "text-[#0B2545] font-semibold underline decoration-[#168477] decoration-2 underline-offset-4"
                         : "text-slate-700 hover:text-[#123B60]"
@@ -189,14 +166,6 @@ export default function Header() {
                 );
               })}
             </nav>
-
-            <Link
-              href="/partner-with-us#roi-calculator"
-              className="text-xs font-semibold text-[#168477] hover:text-[#0B2545] flex items-center gap-1 transition-colors"
-            >
-              <Calculator className="w-3.5 h-3.5" />
-              <span>ROI Calculator</span>
-            </Link>
           </div>
         </div>
       </div>
