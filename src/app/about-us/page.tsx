@@ -85,6 +85,100 @@ export default function AboutUsPage() {
         </div>
       </section>
 
+      {/* Our Values */}
+      <section className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-9">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">BISWAN ENERGY™</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B2545] mt-2">Our Values</h2>
+            <p className="text-slate-600 text-lg mt-3">Ten values, and what each one obliges us to do.</p>
+            <p className="text-slate-600 mt-2 max-w-4xl">These values guide how we work. We expect our people to uphold them and put them into practice in our decisions and conduct.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {[
+              ["Integrity", "We conduct business honestly, ethically and responsibly. We honour our commitments and keep decisions transparent. Any statutory payment must be made through the proper channel against a receipt; demands for additional payments should be reported through appropriate channels."],
+              ["Customer & partner first", "Our success depends on the success of our customers, dealers, investors and partners. We treat dealers and partners as long-term business associates and consider lasting value in our decisions."],
+              ["Accountability", "Each person owns the responsibilities assigned to them and answers for the outcome. Authority may be delegated; accountability remains with the person responsible. Tasks should have a clearly assigned owner."],
+              ["Operational excellence", "We pursue excellence through standardised systems, continuous improvement and disciplined execution. We work to apply consistent quality practices across our business."],
+              ["Innovation", "We encourage creativity, research, technology adoption and process improvement as the energy industry evolves."],
+              ["Sustainability", "We seek to support environmentally responsible energy solutions and India's transition toward renewable energy, resource efficiency and lower emissions."],
+              ["Safety", "Safety is a core value. No operational objective should compromise the safety of employees, customers, contractors or communities. Work should stop when conditions are unsafe."],
+              ["Teamwork", "Collaboration across teams helps produce stronger solutions. We value mutual respect, clear communication and cooperation."],
+              ["Respect", "We treat every employee, dealer, customer, supplier and stakeholder with fairness, dignity and professionalism—in the office, at an outlet and on site."],
+              ["Continuous improvement", "Everyone is encouraged to identify ways to improve our processes, systems and customer experience. Field feedback is valuable."],
+            ].map(([title, description], i) => (
+              <article key={title} className="bg-[#F4F7FA] border border-slate-200 rounded-md p-6 sm:p-7">
+                <span className="text-xs font-extrabold tracking-widest text-[#168477]">VALUE {String(i + 1).padStart(2, "0")}</span>
+                <h3 className="font-heading text-xl font-extrabold text-[#0B2545] mt-2">{title}</h3>
+                <p className="text-slate-600 leading-relaxed mt-3">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The Eight Pillars We Build On */}
+      <section className="py-16 bg-[#F4F7FA] border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-9">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">How we move forward</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B2545] mt-2">The Eight Pillars We Build On</h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              ["Business expansion", "Growing the outlet and plant network through structured dealership and partnership models."],
+              ["Technology leadership", "Using automation and digital systems to improve efficiency and support scale."],
+              ["Operational excellence", "Applying standard engineering, operating and quality systems across our business."],
+              ["Dealer & partner success", "Providing business support, technical assistance and long-term relationship management."],
+              ["Financial sustainability", "Practising sound financial management, disciplined capital allocation and sustainable growth."],
+              ["Governance & compliance", "Working toward strong governance, legal compliance and ethical conduct."],
+              ["People development", "Developing capable leaders and employees through continuous learning."],
+              ["Sustainability & social responsibility", "Supporting renewable energy, responsible resource use and positive contributions to society."],
+            ].map(([title, description], i) => (
+              <article key={title} className="bg-white border border-slate-200 rounded-md p-6 shadow-xs">
+                <span className="font-heading text-2xl font-extrabold text-[#E5AC35]">0{i + 1}</span>
+                <h3 className="font-heading font-bold text-lg text-[#0B2545] mt-3">{title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Six Corporate Milestones */}
+      <section className="py-16 bg-[#F4F7FA] border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">
+              Corporate Trajectory
+            </p>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0B2545] mt-1">
+              Our Journey &amp; Milestones
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {ABOUT_CONTENT.milestones.map((m) => (
+              <div
+                key={m.num}
+                className="bg-white border border-slate-200 rounded-md p-6 shadow-xs flex gap-4 items-start"
+              >
+                <span className="font-heading text-2xl font-extrabold text-[#168477] shrink-0">
+                  {m.num}
+                </span>
+                <div>
+                  <h3 className="font-heading font-bold text-base text-[#0B2545]">
+                    {m.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
+                    {m.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
       {/* Message from the Managing Director */}
       <section className="py-16 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -152,40 +246,6 @@ export default function AboutUsPage() {
         </div>
       </section>
 
-      {/* Six Corporate Milestones */}
-      <section className="py-16 bg-[#F4F7FA] border-t border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">
-              Corporate Trajectory
-            </p>
-            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-[#0B2545] mt-1">
-              Our Journey &amp; Milestones
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {ABOUT_CONTENT.milestones.map((m) => (
-              <div
-                key={m.num}
-                className="bg-white border border-slate-200 rounded-md p-6 shadow-xs flex gap-4 items-start"
-              >
-                <span className="font-heading text-2xl font-extrabold text-[#168477] shrink-0">
-                  {m.num}
-                </span>
-                <div>
-                  <h3 className="font-heading font-bold text-base text-[#0B2545]">
-                    {m.title}
-                  </h3>
-                  <p className="text-sm text-slate-600 mt-1 leading-relaxed">
-                    {m.desc}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

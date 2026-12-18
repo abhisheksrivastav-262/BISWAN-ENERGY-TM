@@ -24,6 +24,7 @@ import {
   VISION_GROWTH_DATA,
 } from "@/data/biswanData";
 import FaqAccordion from "@/components/FaqAccordion";
+import HomeHeroGallery from "@/components/HomeHeroGallery";
 
 export const metadata: Metadata = {
   title:
@@ -95,19 +96,7 @@ export default function HomePage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="bg-white/10 backdrop-blur-xs border border-white/20 rounded-md p-2.5 shadow-2xl">
-                <img
-                  src="/assets/home/hero-station.jpg"
-                  alt="BISWAN ENERGY™ Integrated Highway Fuel Station"
-                  className="w-full h-64 sm:h-72 lg:h-80 object-cover rounded"
-                />
-                <div className="pt-2.5 px-2 pb-1 flex items-center justify-between text-xs text-slate-200">
-                  <span className="font-semibold text-[#E5AC35]">
-                    Integrated RO Format
-                  </span>
-                  <span>BS-VI • CNG • EV • Retail</span>
-                </div>
-              </div>
+              <HomeHeroGallery />
             </div>
           </div>
 
@@ -203,6 +192,138 @@ export default function HomePage() {
               />
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* BISWAN ENERGY partnership options */}
+      <section className="py-16 bg-[#FEF4EF] border-y border-orange-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">Partner with {COMPANY_INFO.brandName}</p>
+          <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B2545] mt-2">Two ways to partner with BISWAN ENERGY</h2>
+          <p className="text-slate-600 mt-3 mb-8 max-w-3xl">Choose the opportunity that fits your land, investment and level of involvement. Project scope and terms are confirmed after review and a site assessment.</p>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <article className="bg-white border border-slate-200 border-t-4 border-t-[#E5AC35] rounded-md p-7 sm:p-9 shadow-xs">
+              <span className="inline-block bg-[#FEF9EC] text-[#168477] text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-full">For dealers &amp; entrepreneurs</span>
+              <h3 className="font-heading text-2xl font-extrabold text-[#0B2545] mt-5">BISWAN ENERGY Retail Outlet Dealership</h3>
+              <p className="text-slate-700 leading-relaxed mt-4">Develop a BISWAN ENERGY branded retail outlet on a suitable site. Our team can guide applicants through the enquiry, site review, documentation and approval process, with operational support shaped by the agreed dealership model.</p>
+              <ul className="space-y-3 mt-6 text-slate-700">{["Guidance through application and site assessment", "Integrated fuel and mobility outlet formats", "Dealership models and support discussed for each project"].map(x => <li key={x} className="flex gap-3"><span className="text-[#E5AC35]">●</span><strong>{x}</strong></li>)}</ul>
+              <Link href="/apply-contact" className="mt-7 inline-flex items-center gap-2 bg-[#E5AC35] hover:bg-[#d49b26] text-[#0B2545] font-bold px-6 py-3 rounded-md">Enquire about a dealership <ArrowRight className="w-4 h-4" /></Link>
+            </article>
+            <article className="bg-white border border-slate-200 border-t-4 border-t-[#168477] rounded-md p-7 sm:p-9 shadow-xs">
+              <span className="inline-block bg-emerald-50 text-[#168477] text-xs font-bold uppercase tracking-wider px-3 py-2 rounded-full">For landowners &amp; investors</span>
+              <h3 className="font-heading text-2xl font-extrabold text-[#0B2545] mt-5">Land &amp; Infrastructure Partnership</h3>
+              <p className="text-slate-700 leading-relaxed mt-4">Have suitable land for an energy retail project? Share the location and site details with BISWAN ENERGY. We can assess its suitability and discuss a project structure, responsibilities and commercial terms based on feasibility and written agreement.</p>
+              <ul className="space-y-3 mt-6 text-slate-700">{["Submit land or project details for an initial review", "Site feasibility and project scope assessed case by case", "Roles, investment and terms documented in a written proposal"].map(x => <li key={x} className="flex gap-3"><span className="text-[#168477]">●</span><strong>{x}</strong></li>)}</ul>
+              <Link href="/apply-contact" className="mt-7 inline-flex items-center gap-2 bg-[#168477] hover:bg-[#126d62] text-white font-bold px-6 py-3 rounded-md">Discuss a land partnership <ArrowRight className="w-4 h-4" /></Link>
+            </article>
+          </div>
+          <p className="mt-6 bg-white border-l-4 border-[#E5AC35] rounded-r-md p-5 text-sm text-slate-600"><strong className="text-[#0B2545]">About these opportunities.</strong> Information is for preliminary understanding only. Availability, approvals, investment, returns and responsibilities depend on site review, feasibility and a mutually signed agreement.</p>
+        </div>
+      </section>
+
+      {/* BISWAN ENERGY dealership journey */}
+      <section className="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-10">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">The BISWAN ENERGY™ dealership journey</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B2545] mt-2">From application to inauguration — eight stages</h2>
+            <p className="mt-3 text-slate-600 max-w-3xl">A step-by-step overview of how a proposed retail outlet may progress. Timelines, approvals and responsibilities depend on the site, applicable authorities and signed project terms.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              ["Application", "Submit your KYC documents and preliminary site details to begin the BISWAN ENERGY dealership enquiry."],
+              ["Survey & feasibility", "The proposed site, access, surroundings and potential demand are reviewed for feasibility."],
+              ["Commercial review", "The site and proposed project scope are reviewed before any development commitment."],
+              ["Letter of Intent", "If the proposal proceeds, the next steps are recorded in a written Letter of Intent."],
+              ["Dealership agreement", "Commercial terms, responsibilities and scope are documented in an agreement signed by the parties."],
+              ["Approvals & licences", "Required land documents, NOCs and statutory approvals are identified and coordinated as applicable."],
+              ["Construction & fit-out", "Outlet civil works, equipment, safety systems and BISWAN ENERGY branding proceed as agreed."],
+              ["Inspection & inauguration", "After required checks, clearances and readiness steps, the outlet can prepare for opening."],
+            ].map(([title, description], index) => (
+              <article key={title} className="relative min-h-56 border border-slate-200 rounded-md p-6 sm:p-7 shadow-xs">
+                <span className="absolute top-0 left-0 w-10 h-1 border-t-4 border-l-4 border-[#E5AC35]" />
+                <span className="text-xs font-extrabold tracking-widest text-[#168477]">STAGE {String(index + 1).padStart(2, "0")}</span>
+                <h3 className="font-heading text-xl font-extrabold text-[#0B2545] mt-3">{title}</h3>
+                <span className="block w-12 h-1 bg-[#E5AC35] mt-4" />
+                <p className="text-slate-600 leading-relaxed mt-4">{description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#F4F7FA] rounded-md p-5 sm:px-6">
+            <p className="text-sm text-slate-600">Each BISWAN ENERGY project is subject to site feasibility, applicable approvals and mutually agreed written terms.</p>
+            <Link href="/apply-contact" className="inline-flex items-center justify-center gap-2 bg-[#E5AC35] hover:bg-[#d49b26] text-[#0B2545] font-bold px-5 py-3 rounded-md shrink-0">Start an enquiry <ArrowRight className="w-4 h-4" /></Link>
+          </div>
+        </div>
+      </section>
+
+      {/* BISWAN ENERGY plant partnership journey */}
+      <section className="py-16 sm:py-20 bg-[#FEF4EF] border-y border-orange-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-9">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">BISWAN ENERGY™ infrastructure partnerships</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B2545] mt-2">How a project can progress — step by step</h2>
+            <p className="mt-3 text-slate-600 max-w-3xl">An indicative path for evaluating and developing a proposed energy infrastructure project with BISWAN ENERGY™.</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              ["Enquiry", "Share your land details, location and initial project information with BISWAN ENERGY™."],
+              ["Site assessment", "Review the land, access, utilities and other site conditions for project feasibility."],
+              ["Written proposal", "If the project is feasible, proposed scope, investment and commercial terms are shared in writing for review."],
+              ["Project structure", "The parties agree on the project structure, responsibilities and documentation before proceeding."],
+              ["Approvals", "Identify and pursue applicable land, environmental, fire, factory and other statutory approvals."],
+              ["Engineering & construction", "Plan and carry out civil works, equipment installation and utility connections as agreed."],
+              ["Testing & commissioning", "Complete relevant inspections, safety checks and commissioning before operations."],
+              ["Operations commence", "Begin commercial operations after required clearances and readiness conditions are met."],
+            ].map(([title, description], index) => (
+              <article key={title} className="bg-white border border-slate-200 rounded-md p-6 shadow-xs">
+                <span className="text-xs font-extrabold tracking-widest text-[#168477]">STAGE {String(index + 1).padStart(2, "0")}</span>
+                <h3 className="font-heading text-xl font-extrabold text-[#0B2545] mt-3">{title}</h3>
+                <span className="block w-12 h-1 bg-[#E5AC35] mt-4" />
+                <p className="text-slate-600 leading-relaxed mt-4">{description}</p>
+              </article>
+            ))}
+          </div>
+          <div className="mt-7 bg-white border-l-4 border-[#E5AC35] rounded-r-md p-5 sm:p-6 space-y-3 text-sm text-slate-600">
+            <p><strong className="text-[#0B2545]">Offtake and operations:</strong> Any proposed fuel supply or offtake arrangement is subject to project feasibility and a separate written agreement.</p>
+            <p><strong className="text-[#0B2545]">Commercial terms:</strong> Land requirements, project cost, ownership, responsibilities and any profit sharing are project-specific and confirmed only in a written proposal and signed agreements.</p>
+          </div>
+          <Link href="/apply-contact" className="mt-7 inline-flex items-center justify-center gap-2 border-2 border-[#168477] text-[#168477] hover:bg-[#168477] hover:text-white font-bold px-6 py-3 rounded-md transition-colors">Discuss an infrastructure project <ArrowRight className="w-4 h-4" /></Link>
+        </div>
+      </section>
+
+      {/* BISWAN ENERGY mobile fuel bowser facility */}
+      <section className="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl mb-9">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">BISWAN ENERGY™ dealer facility</p>
+            <h2 className="font-heading text-3xl sm:text-4xl font-extrabold text-[#0B2545] mt-2">Mobile fuel bowser for eligible retail outlet dealers</h2>
+            <p className="mt-4 text-slate-600 text-base sm:text-lg leading-relaxed">A mobile bowser may support authorised dealers in supplying bulk customers from an operating BISWAN ENERGY™ retail outlet, subject to applicable licences, safety rules, route permissions and operational approval. It is not a public delivery service.</p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <article className="bg-white border-2 border-[#E5AC35] rounded-md p-6 sm:p-8">
+              <h3 className="font-heading text-2xl font-extrabold text-[#0B2545]">Who may be eligible</h3>
+              <ul className="mt-5 divide-y divide-slate-200">
+                {[
+                  "Existing BISWAN ENERGY™ retail outlet dealers, subject to approval",
+                  "Outlet is commissioned and actively operating",
+                  "Dealership is in good standing and required compliance is current",
+                  "Request is reviewed through the authorised BISWAN ENERGY™ contact",
+                ].map((item) => <li key={item} className="py-4 flex gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 shrink-0 text-[#168477] mt-0.5" /><span>{item}</span></li>)}
+              </ul>
+            </article>
+            <article className="bg-[#F4F7FA] border border-slate-200 rounded-md p-6 sm:p-8">
+              <h3 className="font-heading text-2xl font-extrabold text-[#0B2545]">Important conditions</h3>
+              <ul className="mt-5 divide-y divide-slate-200">
+                {[
+                  "Not available to the general public or new applicants",
+                  "Every trip must meet applicable licences, safety rules and record-keeping requirements",
+                  "Service availability depends on district, route permissions and vehicle allocation",
+                  "Use is subject to written approval and applicable operating procedures",
+                ].map((item) => <li key={item} className="py-4 flex gap-3 text-slate-700"><CheckCircle2 className="w-5 h-5 shrink-0 text-[#168477] mt-0.5" /><span>{item}</span></li>)}
+              </ul>
+            </article>
+          </div>
+          <p className="mt-6 text-sm text-slate-500">Mobile bowser facility is subject to availability, regulatory permissions and BISWAN ENERGY™ approval. Contact your authorised relationship representative for current details.</p>
         </div>
       </section>
 
@@ -561,6 +682,33 @@ export default function HomePage() {
               Check Eligibility
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* BISWAN ENERGY final enquiry section, immediately above the footer */}
+      <section className="py-16 sm:py-20 bg-white border-t border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl">
+            <p className="text-xs font-bold uppercase tracking-widest text-[#168477]">BISWAN ENERGY™ enquiry</p>
+            <h2 className="font-heading text-3xl sm:text-5xl font-extrabold leading-tight text-[#0B2545] mt-3">Tell us what you have. We will help you understand the next step.</h2>
+            <p className="text-slate-600 text-base sm:text-lg leading-relaxed mt-5">Share your land, site or dealership enquiry with BISWAN ENERGY™. Our team can review the information and follow up about potential next steps.</p>
+          </div>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {[
+              ["Your details", "Add your name and preferred contact number."],
+              ["Type of enquiry", "Choose dealership, land or infrastructure partnership."],
+              ["Location and site", "Include district, state and any useful site details."],
+            ].map(([title, description], index) => (
+              <article key={title} className="border border-slate-200 rounded-md p-5 sm:p-6">
+                <span className="text-xs font-extrabold tracking-widest text-[#168477]">0{index + 1}</span>
+                <h3 className="font-heading font-bold text-lg text-[#0B2545] mt-2">{title}</h3>
+                <p className="text-sm text-slate-600 mt-2 leading-relaxed">{description}</p>
+              </article>
+            ))}
+          </div>
+          <Link href="/apply-contact" className="mt-7 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#E5AC35] hover:bg-[#d49b26] text-[#0B2545] font-bold px-7 py-4 rounded-md transition-colors">
+            Send an enquiry to BISWAN ENERGY <ArrowRight className="w-4 h-4" />
+          </Link>
         </div>
       </section>
     </div>

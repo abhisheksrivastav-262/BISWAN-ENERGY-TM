@@ -41,3 +41,30 @@ h5,
 h6 {
   font-family: var(--font-heading);
 }
+
+/* Subtle feedback for readable text when hovered or tapped. */
+@media (hover: hover) and (pointer: fine) {
+  main :is(h1, h2, h3, h4, p, li, span):hover {
+    animation: text-nudge 220ms ease-out both;
+  }
+}
+
+main :is(h1, h2, h3, h4, p, li, span):active {
+  animation: text-tap 180ms ease-out both;
+}
+
+@keyframes text-nudge {
+  from { transform: translateY(0); }
+  to { transform: translateY(-2px); }
+}
+
+@keyframes text-tap {
+  50% { transform: scale(0.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main :is(h1, h2, h3, h4, p, li, span):hover,
+  main :is(h1, h2, h3, h4, p, li, span):active {
+    animation: none;
+  }
+}
